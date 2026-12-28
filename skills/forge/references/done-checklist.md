@@ -28,6 +28,8 @@
       phase; blockers and majors fixed and re-checked.
 - [ ] Traceability table updated; `check-trace.mjs` passes; real % reported.
 - [ ] Partial or blocked items reported first, with options.
+- [ ] Live task list matches reality: nothing ticked without proof, nothing
+      left running.
 - [ ] DECISIONS.md and PROGRESS.md updated.
 - [ ] 3-line "что ты сейчас узнал" written.
 

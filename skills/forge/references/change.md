@@ -55,7 +55,8 @@ A detail that touches no approved file needs steps 1 and 2 only.
 
 ## 4. Pivot
 1. **Stop.** No more code, questions or agents for the old idea. Ignore
-   reports from agents that were working on it.
+   reports from agents that were working on it. Remove its unfinished items
+   from the live task list.
 2. **Show it in one reply** and wait for the answer:
    ```
    Было: <old one-liner>

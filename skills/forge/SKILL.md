@@ -212,7 +212,10 @@ Show the plan and ask for approval.
 
 ## Stage 5 — Build with proof
 
-One phase at a time, one task at a time. At each phase end run
+One phase at a time, one task at a time. **Before the first edit of a phase,
+open the live task list** ([references/live-tasks.md](references/live-tasks.md))
+so the user always sees what is done, what is running and what is left.
+At each phase end run
 [references/done-checklist.md](references/done-checklist.md). Rules:
 
 - **No claim without fresh proof.** "Готово", "работает", "исправил" only

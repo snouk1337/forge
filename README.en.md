@@ -48,6 +48,27 @@ Everything is kept in project files. To come back a week later,<br>open the fold
 
 <br>
 
+## You see what is happening
+
+While it builds, a live task list stays on screen:
+
+<table><tr><td align="left">
+
+```
+✔ Read PROGRESS.md and the booking code
+✔ Add the bookings table
+▶ Connect the "Book" button to the bot
+○ Block times that are already taken
+○ Run tests and build
+○ Update PROGRESS.md
+```
+
+</td></tr></table>
+
+An item is ticked only after it has been checked.
+
+<br>
+
 ## When the idea changes
 
 An idea can change at any stage, even completely.<br>forge notices, stops, and shows what it was, what it is now,<br>what stays, what goes, and what the change costs.
