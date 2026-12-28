@@ -1,0 +1,15 @@
+{
+  "name": "forge",
+  "version": "1.0.0",
+  "description": "Turns a raw idea into a finished product: questions, research, design, spec, plan, build with proof. Includes three helper agents.",
+  "author": {
+    "name": "snouk1337"
+  },
+  "repository": "https://github.com/snouk1337/forge",
+  "license": "MIT",
+  "agents": [
+    "./skills/forge/agents/forge-designer.md",
+    "./skills/forge/agents/forge-researcher.md",
+    "./skills/forge/agents/forge-reviewer.md"
+  ]
+}

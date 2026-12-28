@@ -1,0 +1,16 @@
+{
+  "name": "forge-marketplace",
+  "owner": {
+    "name": "snouk1337"
+  },
+  "metadata": {
+    "description": "The forge skill for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "forge",
+      "source": "./",
+      "description": "Turns a raw idea into a finished product: questions, research, design, spec, plan, build with proof. Includes three helper agents."
+    }
+  ]
+}
