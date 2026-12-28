@@ -48,6 +48,14 @@ Everything is kept in project files. To come back a week later,<br>open the fold
 
 <br>
 
+## When the idea changes
+
+An idea can change at any stage, even completely.<br>forge notices, stops, and shows what it was, what it is now,<br>what stays, what goes, and what the change costs.
+
+After your "yes" it saves the old version in `archive`<br>and asks again only about what changed.
+
+<br>
+
 ## The design it draws
 
 <img src="assets/design-example.png" alt="A security report screen drawn by the forge-designer agent" width="720">

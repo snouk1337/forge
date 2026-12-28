@@ -52,6 +52,14 @@ for (const id of new Set(specIds.filter((id, i) => specIds.indexOf(id) !== i)))
   errors.push(`${id} is defined more than once in ${specPath}`);
 const specSet = new Set(specIds);
 
+// Dropped requirements ("- R-04 — why" under "## Dropped") must stay dropped.
+let inDropped = false;
+for (const line of spec.split("\n")) {
+  if (/^##\s/.test(line)) { inDropped = /^##\s+[*_]*Dropped/i.test(line); continue; }
+  const m = inDropped && line.match(/^\s*[-*]\s*[`*]*R-(\d+)/);
+  if (m && specSet.has(norm(m[1]))) errors.push(`${norm(m[1])} is under "Dropped" but still in the requirements table; use a new ID`);
+}
+
 // 2. Phases, Covers lines and task rows.
 const owner = new Map(); // id -> [phases]
 const phases = [];

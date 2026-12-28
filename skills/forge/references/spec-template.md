@@ -52,10 +52,15 @@ See DESIGN.md (chosen direction: <A/B/C>, picked on <date>).
 ## Out of scope (v1)
 - …
 
+## Dropped
+- R-04 — <why it was removed, D-xx> (leave the section out if empty)
+
 ## Decisions
 See DECISIONS.md. No `assumed` items left: yes/no
 ~~~
 
 Rules: every requirement is testable by a person in under 2 minutes or by
 a command. Vague words ("fast", "nice", "secure") must become a check.
+After a pivot write the spec fresh and raise the version (Spec v2). Never
+reuse the ID of a dropped requirement.
 Requirement IDs use the form `R-01`, `R-02`… so the trace check finds them.

@@ -19,6 +19,9 @@ Progress: <done>/<total> requirements (<percent>%)
 - Completed: what is proven done (with R-ids)
 - Next steps: the next 1–3 concrete actions
 
+## Idea changes
+- <date>: was <old one-liner> → now <new one-liner>; why; archive/<folder>
+
 ## Open questions for the user
 - …
 
@@ -29,6 +32,7 @@ Progress: <done>/<total> requirements (<percent>%)
 Rules:
 - Never put secrets, tokens or passwords in it.
 - Write only what is true and proven; mark guesses as guesses.
+- After a pivot, "Next steps" must describe the new idea only.
 - On "продолжай проект": read SPEC.md, PLAN.md, DECISIONS.md,
   PROGRESS.md, run the trace check, then continue from "Next steps".
 

@@ -38,6 +38,8 @@ Rules:
 - The Phase column in the traceability table must match the owning phase.
 - Keep the heading `## Traceability` and the table columns as shown; the
   trace check reads them.
+- After an idea change, phases already built keep their number only if their
+  requirements still stand; changed `done` requirements return to `todo`.
 - Red flags to fix before approval: a task without files or proof, a phase
   that only works after a later phase, no testing, no error handling,
   hard-coded secrets.

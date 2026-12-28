@@ -1,6 +1,6 @@
 ---
 name: forge
-description: Forges a raw, vague project idea into a large, finished product. Grills the user in short rounds with a recommended answer for every question, researches existing tools before choosing, proposes additions and better approaches, picks a distinctive design from three real mockups and fixes it as DESIGN.md tokens, writes SPEC.md and a phased PLAN.md, then builds phase by phase and refuses to call anything done without fresh proof, up to a final release check against the whole spec. Keeps PROGRESS.md so big projects survive across sessions. Use when the user shares a raw idea ("у меня идея", "хочу сделать", "g'oya bor", "grill me", "/forge"), asks to plan a new app, bot, site, tool or big feature, or says "продолжай проект" in a project that has SPEC.md, PLAN.md, DECISIONS.md or PROGRESS.md. Not for small one-file fixes or questions.
+description: Forges a raw, vague project idea into a large, finished product. Grills the user in short rounds with a recommended answer for every question, researches existing tools before choosing, proposes additions and better approaches, picks a distinctive design from three real mockups and fixes it as DESIGN.md tokens, writes SPEC.md and a phased PLAN.md, then builds phase by phase and refuses to call anything done without fresh proof, up to a final release check against the whole spec. Expects the idea to change midway, even completely, and re-plans from what still holds. Keeps PROGRESS.md so big projects survive across sessions. Use when the user shares a raw idea ("у меня идея", "хочу сделать", "g'oya bor", "grill me", "/forge"), asks to plan a new app, bot, site, tool or big feature, or says "продолжай проект" in a project that has SPEC.md, PLAN.md, DECISIONS.md or PROGRESS.md. Not for small one-file fixes or questions.
 ---
 
 # Forge
@@ -30,7 +30,8 @@ Raw idea: $ARGUMENTS
 - End with one question round or one next step.
 - No praise, no preamble, no recap the user already saw.
 - Show the stage tracker in the first reply of each session and whenever
-  the stage changes. Mark the current stage `[✱]`, finished ones `[x]`:
+  the stage changes. Mark the current stage `[✱]`, finished ones `[x]`,
+  reopened ones `[↺]`:
 
 ```
 - [ ] 0. Understand   - [ ] 1. Grill   - [ ] 2. Research & approaches
@@ -43,10 +44,28 @@ If DECISIONS.md, SPEC.md, PLAN.md or PROGRESS.md exists in the project,
 this is a continue: read all that exist, run the trace check if SPEC and
 PLAN exist, say in 3 lines where things stand, and resume from PROGRESS.md
 "Next steps" (or from the first unfinished stage). Never re-ask a decision
-already in DECISIONS.md. Otherwise start at Stage 0.
+already in DECISIONS.md unless its status is `recheck`. Otherwise start at
+Stage 0.
 
 **Hard gate:** no product code, scaffolding or dependency installs until
 SPEC.md and PLAN.md are both approved. Reading and research are allowed.
+
+## The idea may change
+
+Expect it at any stage, up to a completely different product. After every
+user message ask yourself: is the one-liner still true, and does this
+contradict a logged decision? If something moved, stop and follow
+[references/change.md](references/change.md) before anything else:
+
+- **Detail**: log it, go on.
+- **Branch**: recheck what depended on it, show the difference, get a "да".
+- **Pivot** (new main user, problem, ONE action or kind of product): stop
+  all work, show "Было / Стало / Останется / Уйдёт / Цена", and after "да"
+  save the old version and return to the lowest stage that changed.
+
+A changed SPEC.md or PLAN.md loses its approval, so the hard gate closes
+again. Say it out loud when the user's answers drift from the idea, even if
+they haven't noticed.
 
 ## Agents
 
@@ -116,8 +135,10 @@ tree: a branch opens only when its parent is answered.
   | D-07 | Supabase magic link login | decided | no passwords to store |
   ```
   Status: `decided` (user chose), `assumed` (user deferred to you),
-  `mine` (you decided, user didn't veto).
-- After each round, update PROGRESS.md (stage, last round, next questions).
+  `mine` (you decided, user didn't veto), `recheck` (its reason changed, ask
+  again), `replaced by D-xx`, `dropped`.
+- After each round, compare the answers with the one-liner (see "The idea may
+  change"), then update PROGRESS.md (stage, last round, next questions).
 - Done when no open branch is left. Show a compact decision summary grouped
   by branch and ask "Всё верно?".
 
